@@ -5,3 +5,5 @@
 .history
 **/*_workspace/
 *.swp
+# roborev snapshots
+/.roborev/

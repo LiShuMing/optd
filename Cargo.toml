@@ -22,3 +22,13 @@ homepage = "https://github.com/cmu-db/optd"
 keywords = ["sql", "database", "optimizer", "datafusion"]
 license = "MIT"
 repository = "https://github.com/cmu-db/optd"
+
+[profile.dev]
+# Keep file/line tables for readable backtraces in workspace crates while
+# avoiding full DWARF DIE bloat across DataFusion/Arrow/Iceberg test binaries.
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+# Strip debug info from external dependencies (datafusion, arrow, iceberg,
+# aws-sdk, tokio, ...) to drastically shrink target/ and speed up linking.
+debug = false
